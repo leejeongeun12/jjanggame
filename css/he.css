@@ -182,7 +182,7 @@ ul {
 .menu > ul {
     display: flex;
     align-items: center;
-    gap: 80px;
+    gap: clamp(36px, 4.2vw, 80px);
     font-family: 'Paperozi';
 }
 
@@ -267,6 +267,7 @@ ul {
     transition: all .5s;
     box-shadow: 0px 2px 2px rgba(84, 140, 255, 0.2);
 }
+@media (min-width: 1201px) {
 .hed .menu > ul > li:nth-child(1):hover ul {
     height: 200px;
     padding: 20px 0;
@@ -294,7 +295,8 @@ ul {
 .hed .menu > ul > li:nth-child(7):hover ul {
     height: 200px;
     padding: 20px 0;
-} 
+}
+}
 .hed .menu li > ul li {
     line-height: 40px;
 }
@@ -337,7 +339,7 @@ ul {
 }
 
 .taein .kim {
-    width: 700px;
+    width: min(700px, 36.5vw);
     position: absolute;
     right: 5%;
     top: 50%;
@@ -354,7 +356,7 @@ ul {
 }
 
 .taein .tin h1 {
-    font-size: 7.5rem;
+    font-size: clamp(2.2rem, 6.25vw, 7.5rem);
     font-family: 'Paperozi';
 }
 
@@ -490,7 +492,7 @@ ul {
 .je .search {
     display: flex;
     justify-content: flex-end;
-    width: 20%;
+    min-width: max(20%, 300px);
     align-items: center;
     color: #548cff;
     /* margin: 6%; */
@@ -508,6 +510,8 @@ ul {
 }
 
 .je .search input {
+    flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
 }
@@ -638,7 +642,7 @@ main .hbh .backchar2 {
     bottom: 0;
 }
 main .hbh .layout {
-    width: 1536px;
+    width: min(1536px, 94%);
     height: 700px;
     margin: 0 auto;
     display: flex;
@@ -649,7 +653,7 @@ main .hbh li {
 }
 
 main .hbh .guide {
-    width: 732px;
+    width: 47.66%;
 }
 
 main .hbh .guide h1 {
@@ -720,10 +724,11 @@ main .hbh .flex {
     position: absolute;
     bottom: 0px;
     left: 0;
+    width: 47.66%;
 }
 
 main .hbh .notice {
-    width: 732px;
+    width: 100%;
     background-color: #fff;
     border-radius: 10px;
     height: 220px;
@@ -795,7 +800,7 @@ main .hbh .subli a {
 }
 
 main .hbh .ranking {
-    width: 732px;
+    width: 47.66%;
     position: absolute;
     bottom: 0px;
     right: 0;
@@ -923,7 +928,7 @@ footer .line {
 }
 footer .bg {
     padding: 5px 0 30px;
-    width: 1536px;
+    width: min(1536px, 92%);
     margin: 0 auto;
     position: relative;
 }
@@ -999,4 +1004,227 @@ footer .inb img {
     border-bottom: 3px solid #548cff;
     transform: rotate(135deg);
     margin: 16px auto;
+}
+
+
+/* =====================================================
+   반응형
+   ===================================================== */
+
+/* 공통 */
+main { overflow-x: clip; }          /* AOS 애니메이션 가로 스크롤 방지 */
+img { max-width: 100%; }
+body { word-break: keep-all; }
+
+.menu-toggle { display: none; }
+
+main .hbh .subli li:not(:last-child) { height: 32px; line-height: 32px; }
+main .hbh .subli li:not(:last-child) a {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 터치 기기: 마우스를 올릴 수 없으므로 카드 제목을 항상 표시 */
+@media (hover: none) {
+    .je .quick .container .track .img-box::after {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,.75), transparent 45%);
+    }
+    .je .quick .container .track .img-box .text {
+        opacity: 1;
+        transform: none;
+        justify-content: flex-end;
+        font-size: 1.4rem;
+    }
+}
+
+/* ---------- HOT PICK 카드 ---------- */
+@media (max-width: 1850px) {
+    .je .pick-item {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 24px;
+        width: min(100%, 1000px);
+    }
+    .je .pick-item a > div { width: 100%; height: 100%; }
+}
+
+/* ---------- 햄버거 메뉴 (태블릿 이하) ---------- */
+@media (max-width: 1200px) {
+    .hed { height: 60px; padding: 0 20px; }
+    .rogo img { left: 20px; }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0 9px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+    .menu-toggle span {
+        display: block;
+        height: 3px;
+        border-radius: 2px;
+        background: #548cff;
+        transition: transform .3s, opacity .3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    .menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        max-height: 0;
+        overflow-y: auto;
+        background: #fff;
+        transition: max-height .4s;
+    }
+    .menu.open {
+        max-height: calc(100vh - 60px);
+        max-height: calc(100dvh - 60px);
+        box-shadow: 0 6px 10px rgba(84,140,255,.2);
+    }
+    .menu > ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .hed .menu > ul > li { border-top: 1px solid #e6eeff; text-align: center; }
+    .menu > ul > li > a { display: block; padding: 14px 0; }
+    .menu ul > li > a::before,
+    .hed .menu li > span { display: none; }
+    .hed .menu .best::after { display: none; }
+
+    .hed .menu li > ul {
+        position: static;
+        display: none;
+        width: 100%;
+        height: auto;
+        transform: none;
+        gap: 0;
+        padding: 6px 0;
+        background: #f4f8ff;
+        box-shadow: none;
+    }
+    .hed .menu li.open > ul { display: block; }
+
+    /* 푸터 */
+    footer .link { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
+    footer .link a { margin: 0; }
+    footer .bg { text-align: center; }
+    footer .logo { display: block; }
+    footer .logo img { display: block; margin: 20px auto 10px; }
+    footer .inb { display: block; position: static; margin-top: 10px; }
+    footer .inb p { display: block; text-align: center; }
+    footer .inb img { margin: 0 2px 0 0; vertical-align: middle; }
+    footer .inb .contact { display: inline-block; margin: 0 8px; white-space: nowrap; }
+}
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 1024px) {
+    .je nav { width: 90%; flex-wrap: wrap; gap: 16px; }
+    .je nav::after { display: none; }
+    .je h1 { position: relative; }
+    .je h1::before {
+        content: '';
+        position: absolute;
+        left: -22px;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        transform: translateY(-50%);
+        background: url(../img/머릿말.png) no-repeat center/cover;
+    }
+    .je h1 { font-size: 1.6rem; margin-top: 80px; }
+    .je h1:last-child { margin-top: 60px; }
+    .je .search { width: 100%; justify-content: flex-start; padding: 10px 40px 10px 16px; }
+    .je .search input { flex: 1; min-width: 0; font-size: 16px; }  /* iOS 자동확대 방지 */
+    .je .search select { font-size: 16px; margin: 0 8px 0 0; background: #fff; }
+
+    .je .pick-item { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 40px auto 70px; }
+
+    main .hbh { padding-bottom: 60px; }
+    main .hbh .layout { flex-direction: column; height: auto; width: 90%; }
+    main .hbh .guide,
+    main .hbh .flex,
+    main .hbh .ranking { width: 100%; position: relative; }
+    main .hbh .guide h1 { margin-top: 70px; font-size: 2.2rem; }
+    main .hbh .ranking { margin-top: 30px; min-height: 0; }
+    main .hbh .backchar1,
+    main .hbh .backchar2 { width: 220px; height: 220px; }
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 768px) {
+    .taein { height: 100vh; height: 100svh; min-height: 600px; }
+    .taein .kimtaein { left: 0; top: 0; padding-top: 60px; object-fit: cover; }
+    .taein .tin { left: 0; top: 90px; width: 100%; padding: 0 20px; transform: none; text-align: center; }
+    .taein .tin h1 { font-size: clamp(2rem, 11vw, 4rem); line-height: 1.25; }
+    .taein .tin p { margin: 14px 0 0; font-size: .95rem; }
+    .taein .kim {
+        width: auto;
+        max-width: 90%;
+        max-height: 42%;
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: 11%;
+        transform: translateX(-50%);
+    }
+    .taein > .arrow { left: 50%; margin-left: -20px; }
+    .taein .arrow img { width: 40px; }
+
+    .je .quick .container { padding: 28px 0; }
+    .je .quick .container .track .img-box {
+        width: min(62vw, 280px);
+        height: auto;
+        aspect-ratio: 354 / 560;
+        margin-right: 14px;
+    }
+
+    /* 공지 탭: 내용 길이에 맞춰 높이 자동 */
+    main .hbh .notice { position: relative; height: auto; }
+    main .hbh .mli { flex-wrap: wrap; justify-content: center; padding-bottom: 36px; }
+    main .hbh .mli > li { display: contents; }
+    main .hbh .mli > li label { order: 1; flex: 1 0 auto; text-align: center; padding: 14px 4px 10px; font-size: clamp(.7rem, 3.2vw, .9rem); white-space: nowrap; }
+    main .hbh .subli { order: 2; position: static; width: 100%; }
+    main .hbh .subli li:last-child { display: block; height: 0; }
+    main .hbh .subli li:last-child a { top: auto; bottom: 10px; right: 16px; padding: 0; }
+
+    main .hbh .ranking-box { width: 92%; }
+    main .hbh .ranking li .line { flex: 1; min-width: 0; width: auto; font-size: 1.05rem; gap: 6px; }
+    main .hbh .ranking li .stt { margin-right: 0; }
+    main .hbh .ranking-img { width: 92%; height: auto; aspect-ratio: 16 / 9; }
+
+    footer .line { background-attachment: scroll; }   /* iOS 대응 */
+    .topbutton { right: 16px; bottom: 20px; }
+}
+
+@media (max-width: 560px) {
+    .je .pick-item { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    main .hbh .inb { gap: 14px; margin: 30px 0; justify-content: space-between; }
+    main .hbh .guide a { width: auto; flex: 1; font-size: .9rem; }
+}
+
+/* ---------- 휴대폰 가로 모드 ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+    .taein { height: 100vh; min-height: 360px; }
+    .taein .kimtaein { object-fit: cover; }
+    .taein .tin { left: 6%; top: 55%; width: 55%; padding: 0; transform: translateY(-50%); text-align: left; }
+    .taein .tin h1 { font-size: 2.2rem; }
+    .taein .tin p { font-size: .85rem; margin-top: 10px; }
+    .taein .kim { width: auto; max-width: 38%; max-height: 70%; left: auto; right: 4%; top: auto; bottom: 8%; transform: none; }
+}
+
+/* 작은 노트북: 푸터 안내문이 구분선과 겹치지 않도록 여백 추가 */
+@media (min-width: 1201px) and (max-width: 1600px) {
+    footer .logo { margin-top: 30px; }
 }
